@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Search App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1>🔍 Job Buddy</h1>
+            <p>Find your dream job</p>
+            <button id="toggleFavoritesBtn" class="favorites-toggle">
+                ⭐ View Favorites (<span id="favCount">0</span>)
+            </button>
+        </header>
+
+        <!-- Favorites Section -->
+        <div id="favoritesSection" class="favorites-section hidden">
+            <div class="favorites-header">
+                <h2>⭐ My Favorite Jobs</h2>
+                <button id="closeFavoritesBtn" class="close-favorites">✕ Close</button>
+            </div>
+            <div id="favoritesList" class="results"></div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-box">
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Enter job title (e.g., Software Engineer, Designer)"
+            >
+            <input 
+                type="text" 
+                id="locationInput" 
+                placeholder="Location (optional, e.g., New York)"
+            >
+            <button id="searchBtn">Search Jobs</button>
+        </div>
+
+        <!-- Filter Section -->
+        <div id="filterSection" class="filter-section">
+            <h3>🔧 Filters (Optional)</h3>
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="jobTypeFilter">Job Type:</label>
+                    <select id="jobTypeFilter">
+                        <option value="">All Types</option>
+                        <option value="FULLTIME">Full Time</option>
+                        <option value="PARTTIME">Part Time</option>
+                        <option value="CONTRACTOR">Contract</option>
+                        <option value="INTERN">Internship</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="experienceFilter">Experience Level:</label>
+                    <select id="experienceFilter">
+                        <option value="">All Levels</option>
+                        <option value="entry_level">Entry Level</option>
+                        <option value="mid_level">Mid Level</option>
+                        <option value="senior_level">Senior Level</option>
+                        <option value="executive">Executive</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="datePostedFilter">Date Posted:</label>
+                    <select id="datePostedFilter">
+                        <option value="all">Any time</option>
+                        <option value="today">Today</option>
+                        <option value="3days">Last 3 days</option>
+                        <option value="week">Last week</option>
+                        <option value="month">Last month</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Searching for jobs...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="error-message hidden"></div>
+
+        <!-- Results Section -->
+        <div id="results" class="results"></div>
+    </div>
+
+    <!-- Load API Configuration -->
+    <script src="config.js"></script>
+    <!-- Load Main JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
